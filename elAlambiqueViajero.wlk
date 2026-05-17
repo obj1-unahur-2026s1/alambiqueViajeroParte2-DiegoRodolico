@@ -56,13 +56,22 @@ object lasVegas{
 
 object antigualla {
     var gangsters = 7
+    const nombres_gangs = []
+    method agregarNombreGang(gangster) {    
+      nombres_gangs.add(gangster)
+    }
+    method quitarNombreGang(gangster) {
+      nombres_gangs.remove(gangster)
+    }
     method puedeFuncionar() = gangsters.even()
     method rapido() = gangsters > 6
     method desgaste(){
         gangsters = gangsters -1
     }
     method patenteValida() = chatarra.rapido() 
-
+    method velocidad() {
+      nombres_gangs.sum({g => g.size()})
+    }
 }
 object chatarra {
     var cañones = 10
@@ -81,6 +90,7 @@ object chatarra {
 
 object convertible{
     var convertido = antigualla
+    const autosConversion = []
     method puedeFuncionar() = convertido.puedeFuncionar() 
     method rapido() = convertido.rapido()
     method desgaste(){
@@ -90,6 +100,9 @@ object convertible{
         convertido = vehiculo
     }
     method patenteValida() = convertido.patenteValida()
+    method convertirseAntes() {
+      autosConversion.map({autos => autosConversion.convertir(autos)})
+    }
  
 }
 
